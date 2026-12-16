@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>LINGO HUB</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+:root{--navy:#101D38;--navy2:#172B4D;--blue:#2563EB;--sky:#60A5FA;--bg:#F4F7FC;--bd:#E2E8F0;--sf:#fff;--tx:#17243A;--mu:#5B6B85;--tint:#EAF2FF;--ok:#15803D;--okb:#E8F6EE;--wn:#B45309;--wnb:#FEF3E2;--hd:52px;--nv:56px;--sw:240px}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1426;--sf:#142240;--tx:#E8EEFB;--mu:#9DB0D0;--bd:#23365C;--tint:#1B2E57;--okb:#12301F;--wnb:#33250E;--ok:#4ADE80;--wn:#FBBF24}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:500 14px/1.45 Manrope,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25}h2{font-size:15px;font-weight:700}h3{font-size:14px;font-weight:700}.mu{color:var(--mu)}.cap{font-size:12px;font-weight:600;color:var(--mu)}
+button{font:inherit;color:inherit;cursor:pointer}svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;height:calc(var(--hd) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 14px 0;background:var(--sf);border-bottom:1px solid var(--bd)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.05em;font-size:14px}.brand svg{width:28px;height:28px}.sp{flex:1}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);display:grid;place-items:center;position:relative;transition:.2s;margin-right:10px}.ib:hover{background:var(--tint);color:var(--blue)}.dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--blue);border:2px solid var(--sf)}
+.av{width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:12px;border:0}
+nav{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;height:calc(var(--nv) + env(safe-area-inset-bottom,0px));padding:0 2px env(safe-area-inset-bottom,0px);background:var(--navy);border-top:1px solid var(--navy2)}
+nav a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:600;color:#9DB0D0;text-decoration:none;transition:.2s}nav a.on{color:#fff}nav a.on svg{color:var(--sky)}nav a:focus-visible,.btn:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+main{padding:16px 14px calc(var(--nv) + env(safe-area-inset-bottom,0px) + 24px);max-width:1200px;margin:0 auto}
+.hello{margin-bottom:14px}.hello p{font-size:13px;margin-top:2px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:14px;box-shadow:0 1px 2px rgba(16,29,56,.04);transition:.2s}.card.h:hover{border-color:var(--sky);box-shadow:0 6px 18px rgba(16,29,56,.08);transform:translateY(-1px)}
+.cont{background:var(--navy);border-color:var(--navy2);color:#fff;display:flex;flex-direction:column;gap:12px;margin-bottom:12px}.cont .t{font-size:12px;font-weight:700;color:var(--sky)}.cont h2{font-size:15px;margin:2px 0 10px}.cont .bar{background:rgba(255,255,255,.16)}.cont .bar i{background:var(--sky)}.cont .m{display:flex;justify-content:space-between;font-size:12px;color:#B9C7E2;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:10px;border:0;font-weight:700;font-size:13.5px;background:var(--blue);color:#fff;transition:.2s;white-space:nowrap}.btn:hover{background:#1D4ED8}
+.bar{height:6px;border-radius:9px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--blue);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.stat{display:flex;align-items:center;gap:10px;padding:12px}.stat b{display:block;font-size:18px;line-height:1.1;font-weight:800;letter-spacing:-.01em}.stat span{font-size:12px;color:var(--mu);font-weight:600}
+.ic{width:32px;height:32px;border-radius:9px;background:var(--tint);color:var(--blue);display:grid;place-items:center;flex-shrink:0}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sh a{font-size:12.5px;font-weight:700;color:var(--blue);text-decoration:none}
+.subs{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:20px}.sub{display:flex;flex-direction:column;gap:12px}.sub .r{display:flex;gap:10px;align-items:center}.sub .ic{width:36px;height:36px}.sub p{font-size:12px;color:var(--mu)}.sub .f{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mu);margin-top:6px}.sub .f b{color:var(--tx)}
+.two{display:grid;gap:20px}.res{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.res:first-child{padding-top:0}.res:last-child{border:0;padding-bottom:0}.res>div:nth-child(2){flex:1;min-width:0}.res h3{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc{font-weight:800;font-size:12.5px;padding:3px 9px;border-radius:99px;background:var(--okb);color:var(--ok)}.sc.w{background:var(--wnb);color:var(--wn)}
+.tot{font-size:20px;font-weight:800;line-height:1.1}.chart{display:flex;align-items:flex-end;gap:6px;height:90px;margin:14px 0 6px}.chart div{flex:1;height:100%;display:flex;align-items:flex-end}.chart i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:var(--tint);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}.chart .on i{background:var(--blue)}.chart .td i{background:var(--sky)}
+.days{display:flex;gap:6px}.days span{flex:1;text-align:center;font-size:11.5px;font-weight:600;color:var(--mu)}.days .td{color:var(--blue);font-weight:800}
+.goal{margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}.goal .row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:6px}
+@media(min-width:640px){:root{--nv:0px}main{padding:22px 24px 40px}h1{font-size:22px}.cont{flex-direction:row;align-items:center;justify-content:space-between;padding:14px 18px}.cont>div{flex:1;max-width:620px}.cont h2{margin-bottom:8px}.stats{grid-template-columns:repeat(4,1fr)}.subs{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr 1fr}
+nav{top:calc(var(--hd) + env(safe-area-inset-top,0px));bottom:0;right:auto;width:68px;height:auto;flex-direction:column;justify-content:flex-start;gap:4px;padding:12px 6px;border-top:0}nav a{flex:none;height:52px;border-radius:10px;font-size:9.5px}main{margin-left:68px}header{padding-left:20px;padding-right:20px}}
+@media(min-width:1024px){nav{width:var(--sw);padding:16px 12px}nav a{flex-direction:row;justify-content:flex-start;gap:10px;padding:0 12px;height:40px;font-size:13.5px}nav a.on{background:var(--navy2)}nav a:hover{background:rgba(255,255,255,.06)}main{margin-left:var(--sw);padding:24px 32px 48px}.subs{grid-template-columns:repeat(3,1fr)}h1{font-size:24px}}
+@media(min-width:1360px){.subs{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+a.card,a.btn,.tabs a{text-decoration:none}a.card{color:inherit}.btn.s2{background:var(--tint);color:var(--blue)}.btn.s2:hover{background:#DCE9FF}.btn.sm{height:34px;padding:0 12px;font-size:12.5px}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--mu);font-weight:700;font-size:13px;padding:0;margin-bottom:12px}.back:hover{color:var(--blue)}
+.tabs{display:flex;gap:4px;padding:3px;background:var(--tint);border-radius:11px;margin-bottom:14px;overflow-x:auto}.tabs a{flex:1;text-align:center;padding:8px 12px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mu);white-space:nowrap}.tabs a.on{background:var(--sf);color:var(--blue);box-shadow:0 1px 2px rgba(16,29,56,.1)}
+.g2{display:grid;gap:12px;margin-bottom:16px}.li{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bd);text-decoration:none;color:inherit}.li:last-child{border:0;padding-bottom:0}.li:hover h3{color:var(--blue)}.li>div:nth-child(2){flex:1;min-width:0}
+.ck{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bd);display:grid;place-items:center;flex-shrink:0;color:#fff}.ck svg{width:13px;height:13px;stroke-width:3}.d .ck{background:var(--blue);border-color:var(--blue)}
+.note{font-size:12px;color:var(--mu);margin-bottom:12px}.head{display:flex;gap:12px;align-items:center;margin-bottom:12px}.head .ic{width:44px;height:44px}.pg{margin-bottom:14px}
+.bd{text-align:center;padding:14px 8px}.bd .ic{margin:0 auto 8px}.bd.lk{opacity:.45}.bd span{font-size:12px;color:var(--mu)}
+input.in{width:100%;height:40px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--tx);font:inherit;margin:4px 0 12px}input.in:focus{outline:2px solid var(--sky);border-color:var(--blue)}label{font-size:12.5px;font-weight:700}
+.tg{width:40px;height:24px;border-radius:99px;background:var(--bd);border:0;position:relative;transition:.2s;flex-shrink:0}.tg::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--blue)}.tg.on::after{left:19px}
+.big{width:64px;height:64px;font-size:20px}.btn.rd{background:transparent;color:#B91C1C;border:1px solid var(--bd)}.btn.rd:hover{background:#FDECEC}
+#toast{position:fixed;left:50%;bottom:calc(var(--nv) + env(safe-area-inset-bottom,0px) + 16px);transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--navy);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;transition:.3s;z-index:60;max-width:calc(100% - 28px)}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:640px){.g2{grid-template-columns:1fr 1fr}#toast{bottom:20px}}@media(min-width:1024px){.g3{grid-template-columns:repeat(3,1fr)}}.g3{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.fi{width:100%;height:40px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);color:var(--tx);font:inherit;margin:4px 0 12px}.fi:focus{outline:2px solid var(--sky);border-color:var(--blue)}textarea.fi{height:auto;padding:10px 12px;min-height:90px;resize:vertical}
+.fg{display:grid;gap:0 12px}@media(min-width:640px){.fg{grid-template-columns:1fr 1fr}}
+.cov{width:40px;height:40px;border-radius:11px;color:#fff;display:grid;place-items:center;flex-shrink:0}.cov.sm{width:34px;height:34px}
+.swr{display:flex;gap:8px;margin:6px 0 14px}.swb{width:32px;height:32px;border-radius:9px;border:2px solid var(--sf);box-shadow:0 0 0 1px var(--bd);cursor:pointer}.swb.on{box-shadow:0 0 0 2px var(--blue)}
+.ib2{width:32px;height:32px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);display:grid;place-items:center;cursor:pointer;color:var(--mu);transition:.2s;padding:0}.ib2:hover{color:var(--blue);background:var(--tint)}.ab{display:flex;gap:6px;flex-shrink:0}.mh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.mh .fi{flex:1;font-weight:700;margin:0}
+.sc.g{background:var(--tint);color:var(--mu)}.rl{margin-left:10px;font-size:11.5px;font-weight:700;color:var(--blue);background:var(--tint);padding:3px 9px;border-radius:99px}
+nav .lf{display:none}@media(max-width:639px){nav{overflow-x:auto}nav a{flex:1 0 56px}}@media(min-width:640px){nav .lf{display:inline}nav .ls{display:none}}
+details{border-bottom:1px solid var(--bd);padding:10px 0}details:last-child{border:0}summary{cursor:pointer;font-weight:700}
+
+/* Authentication gate */
+body.auth-check header,body.auth-check nav,body.auth-check main,body.auth-check #toast,
+body.auth-screen header,body.auth-screen nav,body.auth-screen main,body.auth-screen #toast{display:none!important}
+#auth-root{display:none;min-height:100svh;background:var(--bg);padding:24px 16px;align-items:center;justify-content:center}
+body.auth-check #auth-root,body.auth-screen #auth-root{display:flex}
+.auth-wrap{width:min(100%,980px);display:grid;grid-template-columns:1fr 1fr;background:var(--sf);border:1px solid var(--bd);border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(16,29,56,.12)}
+.auth-aside{background:var(--navy);color:#fff;padding:42px;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+.auth-brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:.04em}
+.auth-brand svg{width:42px;height:42px}
+.auth-aside h1{font-size:34px;line-height:1.15;margin:50px 0 12px}
+.auth-aside p{color:#B9C7E2;font-size:15px;max-width:340px}
+.auth-aside .auth-foot{font-size:12px;color:#9DB0D0}
+.auth-form{padding:42px;display:flex;flex-direction:column;justify-content:center}
+.auth-form h2{font-size:25px;margin-bottom:6px}
+.auth-form .auth-sub{color:var(--mu);margin-bottom:24px}
+.auth-form label{display:block;margin:12px 0 5px}
+.auth-form input,.auth-form select{width:100%;height:46px;border:1px solid var(--bd);border-radius:11px;background:var(--sf);color:var(--tx);padding:0 13px;font:inherit}
+.auth-form input:focus,.auth-form select:focus{outline:2px solid var(--sky);border-color:var(--blue)}
+.auth-form .btn{width:100%;height:46px;margin-top:18px}
+.auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.auth-links button{border:0;background:none;color:var(--blue);font-weight:700;padding:0;cursor:pointer}
+.auth-error{display:none;background:#FDECEC;color:#B91C1C;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:12px}
+.auth-info{display:none;background:var(--tint);color:var(--navy2);border-radius:10px;padding:10px 12px;font-size:12.5px;margin-top:12px}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#logout{margin-left:8px;border:1px solid var(--bd);background:var(--sf);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer}
+@media(max-width:700px){#auth-root{padding:14px}.auth-wrap{grid-template-columns:1fr;border-radius:18px}.auth-aside{min-height:0;padding:22px 22px 24px}.auth-aside h1{font-size:25px;margin:24px 0 8px}.auth-aside p{font-size:13px}.auth-aside .auth-foot{display:none}.auth-form{padding:26px 22px 30px}.auth-form h2{font-size:22px}}
+@media(max-width:380px){.auth-row{grid-template-columns:1fr}}
+</style></head><body class="auth-check">
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2563EB"/><path d="M13.500 9v21.500h7" fill="none" stroke="#fff" stroke-width="3.300" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.500 30.500c0-4.600 3-7.500 7.500-7.500V13.500c-4.500 0-7.500 2.200-7.500 6" fill="none" stroke="#60A5FA" stroke-width="3.300" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M9 7h6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.500"/><rect x="14" y="3" width="7" height="7" rx="1.500"/><rect x="3" y="14" width="7" height="7" rx="1.500"/><rect x="14" y="14" width="7" height="7" rx="1.500"/></symbol>
+<symbol id="test" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 13l2 2 4-4"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14L7 22l5-3 5 3-1.500-8"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.500-6 8-6s8 2 8 6"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7zM10 20a2 2 0 004 0"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.500l6 3.500-6 3.500z"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="sigma" viewBox="0 0 24 24"><path d="M18 5H6l6 7-6 7h12"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l8-8"/></symbol>
+<symbol id="land" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+<symbol id="atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.500"/><ellipse cx="12" cy="12" rx="9" ry="3.500"/><ellipse cx="12" cy="12" rx="9" ry="3.500" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.500" transform="rotate(120 12 12)"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="read" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-3-9-3v15c4 0 7 1 9 3 2-2 5-3 9-3V3c-4 0-7 1-9 3zM12 6v15"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="chk2" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 4.500a3.500 3.500 0 010 7M18 14.800c2.500.6 4 2.300 4 5.200"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol><symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol><symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M21 16l-5-5-9 9"/></symbol><symbol id="pres" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol></defs></svg>
+<header><a class="brand" href="#/" style="text-decoration:none;color:inherit"><svg><use href="#logo"/></svg>LINGO HUB</a><span class="rl" id="rl"></span><div class="sp"></div><button class="ib" aria-label="Уведомления" onclick="toast('Новых уведомлений нет')"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></button><button class="av" id="av" aria-label="Профиль" onclick="location.hash='#/profile'"></button><button id="logout" type="button" onclick="lhSignOut()">Выйти</button></header>
+<nav id="nv" aria-label="Основная навигация"></nav>
+<main id="v"></main><div id="toast" role="status"></div>
+<div id="auth-root" aria-live="polite">
+  <div class="auth-wrap">
+    <section class="auth-aside">
+      <div class="auth-brand"><svg><use href="#logo"/></svg>LINGO HUB</div>
+      <div><h1>Учись. Развивайся. Достигай.</h1><p>Твоя образовательная платформа для системной подготовки и новых достижений.</p></div>
+      <div class="auth-foot">LINGO HUB · образовательная платформа</div>
+    </section>
+    <section class="auth-form">
+      <div id="auth-login">
+        <h2>С возвращением!</h2><p class="auth-sub">Войди по логину и паролю, чтобы продолжить обучение.</p>
+        <form onsubmit="lhLogin(event)">
+          <label for="lh-login">Логин</label><input id="lh-login" type="text" autocomplete="username" required minlength="3" placeholder="Например: ivan_2026">
+          <label for="lh-password">Пароль</label><input id="lh-password" type="password" autocomplete="current-password" required minlength="6" placeholder="Не менее 6 символов">
+          <button class="btn" type="submit">Войти</button>
+        </form>
+        <div class="auth-links"><button type="button" onclick="lhShow('register')">Создать аккаунт</button><button type="button" onclick="lhShow('reset')">Забыли пароль?</button></div>
+      </div>
+      <div id="auth-register" hidden>
+        <h2>Создать аккаунт</h2><p class="auth-sub">Придумай логин и пароль для входа в LINGO HUB.</p>
+        <form onsubmit="lhRegister(event)">
+          <div class="auth-row"><div><label for="lh-first">Имя</label><input id="lh-first" required autocomplete="given-name"></div><div><label for="lh-last">Фамилия</label><input id="lh-last" required autocomplete="family-name"></div></div>
+          <label for="lh-reg-login">Логин</label><input id="lh-reg-login" type="text" autocomplete="username" required minlength="3" placeholder="Латиница, цифры, _ или .">
+          <label for="lh-reg-password">Пароль</label><input id="lh-reg-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Не менее 6 символов">
+          <label for="lh-requested-role">Тип аккаунта</label><select id="lh-requested-role"><option value="student">Ученик</option><option value="teacher">Преподаватель (заявка на подтверждение)</option></select>
+          <button class="btn" type="submit">Зарегистрироваться</button>
+        </form>
+        <div class="auth-links"><button type="button" onclick="lhShow('login')">Уже есть аккаунт? Войти</button></div>
+      </div>
+      <div id="auth-reset" hidden>
+        <h2>Восстановление пароля</h2><p class="auth-sub">Вход работает без почты — по логину и паролю.</p>
+        <p class="mu" style="font-size:13.5px;line-height:1.5">Если ты забыл пароль от аккаунта, обратись к администратору или преподавателю платформы, чтобы сбросить или задать новый пароль.</p>
+        <div class="auth-links" style="margin-top:22px"><button type="button" onclick="lhShow('login')">Вернуться ко входу</button></div>
+      </div>
+      <div id="lh-auth-error" class="auth-error" role="alert"></div><div id="lh-auth-info" class="auth-info" role="status"></div>
+    </section>
+  </div>
+</div>
+<script>const $=s=>document.querySelector(s),I=n=>`<svg class="i"><use href="#${n}"/></svg>`,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const S=[['math','Математика','sigma','А. Нурланов','Алгебра и геометрия школьной программы: от дробей до функций.',[['Числа и дроби',['Обыкновенные дроби','Десятичные дроби','Проценты']],['Уравнения',['Линейные уравнения','Квадратные уравнения','Системы уравнений']]]],
+['bio','Биология','leaf','Г. Сериккызы','Строение живых организмов, клетка и основы генетики.',[['Клетка',['Строение клетки','Органоиды','Деление клетки']],['Генетика',['Наследственность','Законы Менделя','ДНК']]]],
+['read','Оқу сауаттылығы','read','Д. Ахметова','Работа с текстом: понимание, анализ и интерпретация.',[['Понимание текста',['Главная мысль','Структура текста','Факты и мнения']],['Анализ',['Аргументы','Средства выразительности','Выводы']]]],
+['hist','Қазақстан тарихы','land','Б. Касымов','Ключевые периоды истории Казахстана от древности до современности.',[['Казахское ханство',['Образование ханства','Жузы','Правители']],['XX век',['Алаш','Советский период','Независимость']]]],
+['phys','Физика','atom','Е. Омаров','Механика и основы физических законов.',[['Кинематика',['Движение','Скорость','Ускорение']],['Динамика',['Законы Ньютона','Сила трения','Импульс']]]],
+['chem','Химия','flask','С. Жумабаева','Вещества, их свойства и химические реакции.',[['Основы',['Атомы и молекулы','Периодическая система','Химическая связь']],['Реакции',['Типы реакций','Уравнения реакций','Растворы']]]],
+['geo','География','globe','Р. Тулеуов','Природа Земли, климат и население.',[['Природа',['Литосфера','Атмосфера','Гидросфера']],['Человек',['Население','Хозяйство','Регионы Казахстана']]]],
+['ml','Математикалық сауаттылық','bars','А. Нурланов','Применение математики в реальных задачах и анализ данных.',[['Данные',['Таблицы','Диаграммы','Средние значения']],['Практика',['Проценты в жизни','Задачи на скорость','Финансовые расчёты']]]]].map(([id,name,ic,t,d,m])=>({id,name,ic,t,d,m}));
+const seed=['math:0:0','math:0:1','math:0:2','math:1:0','bio:0:0','bio:0:1','hist:0:0'];
+let st;try{st=JSON.parse(localStorage.getItem('lh2'))}catch(e){}st=st||{done:seed,last:null,name:'',login:'',n1:1,n2:1};
+const save=()=>{try{localStorage.setItem('lh2',JSON.stringify(st))}catch(e){}};
+const sub=id=>S.find(s=>s.id==id),LS=s=>s.m.flatMap((m,mi)=>m[1].map((t,li)=>({k:`${s.id}:${mi}:${li}`,mi,li,t,mod:m[0]})));
+const prog=s=>{const l=LS(s),d=l.filter(x=>st.done.includes(x.k)).length;return{d,n:l.length,p:Math.round(d/l.length*100)}};
+const lh=(s,l)=>`#/lesson/${s.id}/${l.mi}/${l.li}`;
+const cur=s=>{s=s||sub(st.last||'math');const a=LS(s),l=a.find(x=>!st.done.includes(x.k))||a[0];return{s,l,i:a.indexOf(l),pr:prog(s)}};
+const RES=[['sigma','Дроби и проценты','Математика','14 дек',92],['leaf','Клетка','Биология','11 дек',84],['land','Қазақ хандығы','Қазақстан тарихы','9 дек',71],['globe','Климат','География','5 дек',88]];
+const AV=[['sigma','Квадратные уравнения','Математика','10 вопросов · 15 мин'],['atom','Законы Ньютона','Физика','8 вопросов · 12 мин'],['flask','Типы реакций','Химия','10 вопросов · 15 мин'],['read','Главная мысль текста','Оқу сауаттылығы','6 вопросов · 10 мин']];
+const xp=()=>st.done.length*10+RES.length*25,lvl=()=>Math.floor(xp()/100)+1;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)};
+const back=()=>history.length>1?history.back():(location.hash='#/');
+const sc=s=>{const p=prog(s);return`<a class="card sub h" href="#/subject/${s.id}"><div class="r"><div class="ic">${I(s.ic)}</div><div><h3>${s.name}</h3><p>${s.t}</p></div></div><div><div class="bar"><i data-w="${p.p}"></i></div><div class="f"><span>${p.d} из ${p.n} уроков</span><b>${p.p}%</b></div></div></a>`};
+const resRow=r=>`<div class="res"><div class="ic">${I(r[0])}</div><div><h3>Тест: ${r[1]}</h3><span class="cap">${r[2]} · ${r[3]}</span></div><span class="sc ${r[4]<80?'w':''}">${r[4]}%</span></div>`;
+const act=()=>{const M=[35,50,45,0,0,0,0];return`<div class="cap">Эта неделя (пример)</div><div class="tot">2 ч 10 мин</div><div class="chart">${M.map((m,i)=>`<div class="${i==2?'td':m?'on':''}" title="${m} мин"><i data-h="${Math.max(m/65*100,6)}"></i></div>`).join('')}</div><div class="days">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((d,i)=>`<span class="${i==2?'td':''}">${d}</span>`).join('')}</div><div class="goal"><div class="row"><span>Цель недели: 4 ч</span><span>54%</span></div><div class="bar"><i data-w="54"></i></div></div>`};
+const back1=`<button class="back" onclick="back()">${I('back')}Назад</button>`;
+const P={
+home(){const c=cur(),all=S.flatMap(LS).length,d=st.done.length;
+return`<div class="hello"><h1>${st.name?'С возвращением, '+esc(st.name)+'!':'С возвращением!'}</h1><p class="mu">Готов продолжать обучение? Показаны демонстрационные данные.</p></div><section class="card cont"><div><span class="t">${c.s.name} · ${c.l.mod}</span><h2>${c.l.t}</h2><div class="bar"><i data-w="${c.pr.p}"></i></div><div class="m"><span>Урок ${c.i+1} из ${c.pr.n}</span><span>≈ 10 минут</span></div></div><a class="btn" href="${lh(c.s,c.l)}">${I('play')}Продолжить</a></section><section class="stats">${[['trend',Math.round(d/all*100)+'%','Общий прогресс'],['chk',d,'Пройдено уроков'],['award','84%','Средний результат'],['cal','12','Дней активности']].map(s=>`<div class="card stat"><div class="ic">${I(s[0])}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}</section><section><div class="sh"><h2>Мои предметы</h2><a href="#/subjects">Все предметы</a></div><div class="subs">${S.map(sc).join('')}</div></section><div class="two"><section><div class="sh"><h2>Последние результаты</h2><a href="#/tests/results">Все</a></div><div class="card">${RES.map(resRow).join('')}</div></section><section><div class="sh"><h2>Учебная активность</h2></div><div class="card">${act()}</div></section></div>`},
+courses(){const a=S.filter(s=>{const p=prog(s);return p.d>0&&p.p<100});
+return`<div class="hello"><h1>Мои курсы</h1><p class="mu">Активные курсы и ваш прогресс.</p></div>${a.length?`<div class="g2">${a.map(s=>{const p=prog(s),c=cur(s);return`<div class="card"><div class="head"><div class="ic">${I(s.ic)}</div><div><h3>${s.name}</h3><p class="cap">${s.t}</p></div></div><div class="bar"><i data-w="${p.p}"></i></div><div class="row" style="display:flex;justify-content:space-between;margin:8px 0 12px;font-size:12.5px;font-weight:600;color:var(--mu)"><span>Пройдено ${p.d} из ${p.n} уроков</span><b style="color:var(--tx)">${p.p}%</b></div><a class="btn" href="${lh(s,c.l)}">Продолжить</a></div>`}).join('')}</div>`:`<div class="card"><p class="mu" style="margin-bottom:12px">Активных курсов пока нет.</p><a class="btn" href="#/subjects">Выбрать предмет</a></div>`}`},
+subjects(){return`<div class="hello"><h1>Предметы</h1><p class="mu">Каталог из восьми предметов.</p></div><div class="subs">${S.map(sc).join('')}</div>`},
+subject(id){const s=sub(id);if(!s)return nf();const p=prog(s),c=cur(s);let k=0;
+return`${back1}<div class="card pg"><div class="head"><div class="ic">${I(s.ic)}</div><div><h1>${s.name}</h1><p class="cap">Преподаватель: ${s.t}</p></div></div><p class="mu" style="margin-bottom:12px">${s.d}</p><div class="bar"><i data-w="${p.p}"></i></div><div style="display:flex;justify-content:space-between;margin:8px 0 12px;font-size:12.5px;font-weight:600;color:var(--mu)"><span>${p.d} из ${p.n} уроков</span><b style="color:var(--tx)">${p.p}%</b></div><a class="btn" href="${lh(s,c.l)}">${p.d?'Продолжить':'Начать'}</a></div><div class="g2">${s.m.map((m,mi)=>`<div class="card"><h2 style="margin-bottom:4px">Модуль ${mi+1}. ${m[0]}</h2><div class="lst">${m[1].map((t,li)=>{const key=`${s.id}:${mi}:${li}`;return`<a class="li ${st.done.includes(key)?'d':''}" href="#/lesson/${s.id}/${mi}/${li}"><span class="ck">${I('chk2')}</span><div><h3>${++k}. ${t}</h3></div>${I('chev')}</a>`}).join('')}</div></div>`).join('')}</div>`},
+lesson(id,mi,li){const s=sub(id);if(!s||!s.m[mi]||!s.m[mi][1][li])return nf();const a=LS(s),i=a.findIndex(x=>x.mi==mi&&x.li==li),l=a[i],dn=st.done.includes(l.k),n=a[i+1];st.last=id;save();
+return`${back1}<div class="card"><span class="tag" style="font-size:12px;font-weight:700;color:var(--blue)">${s.name} · ${l.mod}</span><h1 style="margin:6px 0 4px">${l.t}</h1><p class="cap" style="margin-bottom:14px">Урок ${i+1} из ${a.length} · ${s.t}</p><h3>Теория</h3><p class="mu" style="margin:4px 0 14px">Материал урока появится здесь: видео, текст и схемы. Пока это структура урока для проверки навигации.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ${dn?'s2':''}" onclick="tgl('${l.k}')">${dn?'Урок пройден. Отменить':'Отметить пройденным'}</button>${n?`<a class="btn s2" href="${lh(s,n)}">Следующий урок</a>`:`<a class="btn s2" href="#/subject/${s.id}">К предмету</a>`}</div></div>`},
+tests(tab){tab=tab||'available';const T=[['available','Доступные'],['passed','Пройденные'],['results','Результаты']],avg=Math.round(RES.reduce((a,r)=>a+r[4],0)/RES.length);
+let b=tab=='available'?`<div class="card">${AV.map(t=>`<div class="res"><div class="ic">${I(t[0])}</div><div><h3>${t[1]}</h3><span class="cap">${t[2]} · ${t[3]}</span></div><button class="btn sm" onclick="toast('Тестовый модуль появится на следующем этапе')">Начать</button></div>`).join('')}</div>`:tab=='passed'?`<div class="card">${RES.map(resRow).join('')}</div>`:`<div class="g3" style="margin-bottom:14px">${[['Средний результат',avg+'%'],['Лучший результат',Math.max(...RES.map(r=>r[4]))+'%'],['Пройдено тестов',RES.length]].map(x=>`<div class="card stat" style="display:block"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div><div class="card">${RES.map(r=>`<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px"><span>${r[1]}</span><span>${r[4]}%</span></div><div class="bar"><i data-w="${r[4]}"></i></div></div>`).join('')}</div>`;
+return`<div class="hello"><h1>Тесты</h1><p class="mu">Демонстрационные данные: примеры тестов и результатов.</p></div><div class="tabs">${T.map(t=>`<a class="${t[0]==tab?'on':''}" href="#/tests/${t[0]}">${t[1]}</a>`).join('')}</div>${b}`},
+achievements(){const d=st.done.length,x=xp(),lv=lvl(),B=[['chk','Первый урок',d>=1],['book','5 уроков',d>=5],['trend','10 уроков',d>=10],['award','Тест на 90%+',true],['cal','Серия 3 дня',true],['bolt','100 XP',x>=100]];
+return`<div class="hello"><h1>Достижения</h1><p class="mu">XP начисляются за пройденные уроки. Часть данных демонстрационная.</p></div><div class="card pg"><div class="head"><div class="ic big">${I('bolt')}</div><div><h1>Уровень ${lv}</h1><p class="cap">${x} XP</p></div></div><div class="bar"><i data-w="${x%100}"></i></div><p class="cap" style="margin-top:8px">До уровня ${lv+1} осталось ${100-x%100} XP</p></div><div class="sh"><h2>Значки</h2></div><div class="g3" style="margin-bottom:16px">${B.map(b=>`<div class="card bd ${b[2]?'':'lk'}"><div class="ic">${I(b[0])}</div><h3>${b[1]}</h3><span>${b[2]?'Получено':'Закрыто'}</span></div>`).join('')}</div><div class="sh"><h2>Активность</h2></div><div class="card">${act()}</div>`},
+profile(){const d=st.done.length,ini=st.name?st.name.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'';
+return`<div class="hello"><h1>Профиль</h1></div><div class="g2"><div class="card"><div class="head"><div class="av big">${ini||I('user')}</div><div><h3>${st.name?esc(st.name):'Имя не указано'}</h3><p class="cap">${st.login?'Логин: @'+esc(st.login):'Логин не указан'}</p></div></div><label>Имя<input class="in" id="pn" value="${esc(st.name)}" placeholder="Ваше имя"></label><label>Логин<input class="in" id="pl" value="${esc(st.login||'')}" placeholder="Ваш логин"></label><button class="btn" onclick="saveP()">Сохранить</button></div><div><div class="card" style="margin-bottom:12px"><h2 style="margin-bottom:10px">Статистика обучения</h2><div class="g3" style="margin:0">${[['Уроков',d],['Уровень',lvl()],['XP',xp()]].map(x=>`<div><b style="font-size:18px">${x[1]}</b><br><span class="cap">${x[0]}</span></div>`).join('')}</div></div><div class="card"><h2 style="margin-bottom:6px">Настройки аккаунта</h2>${[['n1','Уведомления об уроках'],['n2','Напоминания о занятиях']].map(t=>`<div class="res"><div><h3>${t[1]}</h3></div><button class="tg ${st[t[0]]?'on':''}" aria-label="${t[1]}" onclick="st.${t[0]}=st.${t[0]}?0:1;save();route()"></button></div>`).join('')}<button class="btn rd" style="margin-top:12px" onclick="if(confirm('Сбросить весь прогресс обучения?')){st.done=[];st.last=null;save();toast('Прогресс сброшен');route()}">Сбросить прогресс</button></div></div></div>`}};
+const nf=()=>`<div class="card"><h2>Страница не найдена</h2><p class="mu" style="margin:6px 0 12px">Такого раздела нет.</p><a class="btn" href="#/">На главную</a></div>`;
+function tgl(k){const i=st.done.indexOf(k);i<0?(st.done.push(k),toast('Урок пройден · +10 XP')):st.done.splice(i,1);save();route()}
+function saveP(){st.name=$('#pn').value.trim();st.login=lhNormalizeLogin($('#pl').value);save();toast('Профиль сохранён');route()}
+/* DATA ARCHITECTURE (prepared for Supabase, tables mirror the local objects below)
+ courses(id, title, subject_id, description, level, teacher_name, cover, status, updated_at)
+ modules(id, course_id, title, position)   lessons(id, module_id, title, content, position)
+ materials(id, lesson_id, kind, file_name, size, storage_path, upload_state)
+ Local repository: st.courses[] -> mods[] -> les[] -> mats[]. save() is the only persistence point: replace it with Supabase calls later. */
+st.role=st.role||'student';st.courses=st.courses||[];st.log=st.log||[];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ST={draft:['Черновик','g'],review:['На проверке','w'],pub:['Опубликован',''],hid:['Скрыт','g']},LV=['Начальный','Средний','Продвинутый'],CV=['#101D38','#2563EB','#60A5FA','#172B4D','#1D4ED8','#3B82F6'];
+const KD={video:['Видео','video','video/*',524288000],pdf:['PDF','file','.pdf,application/pdf',52428800],img:['Изображение','image','image/*',10485760],ppt:['Презентация','pres','.ppt,.pptx,.key,.odp',104857600]};
+const isT=()=>st.role!='student',isA=()=>st.role=='admin',C=id=>st.courses.find(c=>c.id==id),pubs=()=>st.courses.filter(c=>c.status=='pub');
+const logEv=t=>{st.log.unshift({t,d:Date.now()});st.log=st.log.slice(0,15)},touch=(c,ev)=>{c.upd=Date.now();if(ev)logEv(ev);save()};
+const fd=ms=>new Date(ms).toLocaleString('ru',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const sbd=s=>`<span class="sc ${ST[s][1]}">${ST[s][0]}</span>`,sz=b=>b<1048576?Math.max(1,Math.round(b/1024))+' КБ':(b/1048576).toFixed(1)+' МБ';
+const cnt=c=>({m:c.mods.length,l:c.mods.reduce((a,m)=>a+m.les.length,0),f:c.mods.reduce((a,m)=>a+m.les.reduce((b,l)=>b+l.mats.length,0),0)});
+const cov=(c,x)=>`<div class="cov ${x||''}" style="background:${CV[c.cv||0]}">${I((sub(c.subj)||S[0]).ic)}</div>`,ib=(i,a,t)=>`<button class="ib2" aria-label="${t}" title="${t}" onclick="${a}">${I(i)}</button>`;
+const empty=(t,p,b)=>`<div class="card" style="text-align:center;padding:26px 16px"><h3>${t}</h3><p class="mu" style="margin:4px 0 ${b?14:0}px">${p}</p>${b||''}</div>`;
+const deny=()=>empty('Нет доступа','Этот раздел доступен преподавателям и администраторам.',`<a class="btn" href="#/">На главную</a>`);
+let _cv=0;const pickCv=i=>{_cv=i;document.querySelectorAll('.swb').forEach((b,j)=>b.classList.toggle('on',j==i))};
+const form=c=>`<label>Название курса<input class="fi" id="f-t" value="${esc(c.title||'')}" placeholder="Например: Алгебра, 9 класс"></label><div class="fg"><label>Предмет<select class="fi" id="f-s">${S.map(s=>`<option value="${s.id}" ${c.subj==s.id?'selected':''}>${s.name}</option>`).join('')}</select></label><label>Уровень сложности<select class="fi" id="f-l">${LV.map((l,i)=>`<option value="${i}" ${(c.lv||0)==i?'selected':''}>${l}</option>`).join('')}</select></label></div><label>Описание<textarea class="fi" id="f-d" placeholder="О чём курс и для кого он">${esc(c.desc||'')}</textarea></label><label>Преподаватель<input class="fi" id="f-p" value="${esc(c.teacher||st.name||'')}" placeholder="Имя преподавателя"></label><label>Обложка</label><div class="swr">${CV.map((v,i)=>`<button type="button" class="swb ${(c.cv||0)==i?'on':''}" style="background:${v}" aria-label="Цвет обложки ${i+1}" onclick="pickCv(${i})"></button>`).join('')}</div>`;
+const readForm=()=>({title:$('#f-t').value.trim(),subj:$('#f-s').value,lv:+$('#f-l').value,desc:$('#f-d').value.trim(),teacher:$('#f-p').value.trim()||st.name||'Преподаватель',cv:_cv});
+function mkCourse(){const f=readForm();if(!f.title){toast('Введите название курса');$('#f-t').focus();return}const c={id:uid(),...f,status:'draft',mods:[],upd:Date.now()};st.courses.unshift(c);touch(c,'Создан курс «'+c.title+'»');location.hash='#/t/edit/'+c.id}
+function saveC(id){const c=C(id),f=readForm();if(!f.title){toast('Введите название курса');return}Object.assign(c,f);touch(c,'Сохранён черновик «'+c.title+'»');toast('Черновик сохранён');route()}
+function delC(id){if(!confirm('Удалить курс целиком?'))return;const c=C(id);st.courses=st.courses.filter(x=>x.id!=id);logEv('Удалён курс «'+c.title+'»');save();route()}
+const MD=(c,mid)=>c.mods.find(x=>x.id==mid),LN=(c,mid,lid)=>MD(c,mid).les.find(x=>x.id==lid),mv=(a,i,d)=>{const j=i+d;if(j>=0&&j<a.length)[a[i],a[j]]=[a[j],a[i]]};
+function addM(id){const c=C(id);c.mods.push({id:uid(),title:'Модуль '+(c.mods.length+1),les:[]});touch(c,'Добавлен модуль в «'+c.title+'»');route()}
+function renM(id,mid,v){const c=C(id),m=MD(c,mid);m.title=v.trim()||m.title;touch(c,'Переименован модуль «'+m.title+'»');toast('Модуль переименован')}
+function delM(id,mid){if(!confirm('Удалить модуль вместе с уроками?'))return;const c=C(id);c.mods=c.mods.filter(x=>x.id!=mid);touch(c,'Удалён модуль в «'+c.title+'»');route()}
+function mvM(id,i,d){const c=C(id);mv(c.mods,i,d);touch(c);route()}
+function addL(id,mid){const c=C(id),m=MD(c,mid);m.les.push({id:uid(),title:'Урок '+(m.les.length+1),text:'',mats:[]});touch(c,'Добавлен урок в «'+c.title+'»');route()}
+function mvL(id,mid,i,d){const c=C(id);mv(MD(c,mid).les,i,d);touch(c);route()}
+function delL(id,mid,lid){if(!confirm('Удалить урок?'))return;const c=C(id),m=MD(c,mid);m.les=m.les.filter(x=>x.id!=lid);touch(c,'Удалён урок в «'+c.title+'»');route()}
+function svL(cid,mid,lid,loud){const c=C(cid),l=LN(c,mid,lid);l.title=$('#l-t').value.trim()||l.title;l.text=$('#l-x').value;touch(c,loud?'Сохранён урок «'+l.title+'»':null);if(loud)toast('Урок сохранён')}
+function pick(cid,mid,lid,k){const i=document.createElement('input');i.type='file';i.accept=KD[k][2];i.onchange=()=>{const f=i.files[0];if(!f)return;if(f.size>KD[k][3]){toast('Максимальный размер: '+sz(KD[k][3]));return}svL(cid,mid,lid);const c=C(cid);LN(c,mid,lid).mats.push({id:uid(),k,name:f.name,size:f.size});touch(c,'Добавлен материал «'+f.name+'»');route()};i.click()}
+function delMat(cid,mid,lid,id){const c=C(cid),l=LN(c,mid,lid);l.mats=l.mats.filter(x=>x.id!=id);touch(c);route()}
+function setS(id,s){const c=C(id),n=cnt(c);if(s=='pub'&&!isA()){toast('Публикует администратор');return}if((s=='review'||s=='pub')&&(!n.m||!n.l)){toast('Добавьте хотя бы один модуль и один урок');return}c.status=s;touch(c,'«'+c.title+'»: '+ST[s][0]);toast('Статус: '+ST[s][0]);route()}
+function setRole(v){st.role=v;save();location.hash=v=='student'?'#/':'#/t';route()}
+const bt=(id,s,t,cl)=>`<button class="btn sm ${cl||'s2'}" onclick="setS('${id}','${s}')">${t}</button>`;
+const acts=c=>{const a=isA();return({draft:bt(c.id,'review','Отправить на проверку','')+(a?bt(c.id,'pub','Опубликовать'):''),review:(a?bt(c.id,'pub','Опубликовать',''):'')+bt(c.id,'draft','Вернуть в черновик'),pub:bt(c.id,'hid','Скрыть'),hid:bt(c.id,'draft','Вернуть в черновик')+(a?bt(c.id,'pub','Опубликовать'):'')})[c.status]};
+const crow=c=>`<a class="li" href="#/t/edit/${c.id}">${cov(c,'sm')}<div><h3>${esc(c.title)}</h3><span class="cap">${sub(c.subj).name} · ${cnt(c).l} уроков</span></div>${sbd(c.status)}</a>`;
+const ccard=c=>{const n=cnt(c);return`<div class="card"><div class="head">${cov(c)}<div style="flex:1;min-width:0"><h3>${esc(c.title)}</h3><p class="cap">${sub(c.subj).name} · ${LV[c.lv||0]}</p></div>${sbd(c.status)}</div><p class="cap" style="margin-bottom:12px">${n.m} модулей · ${n.l} уроков · ${n.f} материалов</p><div style="display:flex;gap:8px"><a class="btn sm" href="#/t/edit/${c.id}">Редактировать</a><button class="btn sm rd" onclick="delC('${c.id}')">Удалить</button></div></div>`};
+const mcard=(c,m,i)=>`<div class="card pg"><div class="mh"><input class="fi" value="${esc(m.title)}" aria-label="Название модуля" onchange="renM('${c.id}','${m.id}',this.value)"><div class="ab">${ib('up',`mvM('${c.id}',${i},-1)`,'Выше')}${ib('down',`mvM('${c.id}',${i},1)`,'Ниже')}${ib('trash',`delM('${c.id}','${m.id}')`,'Удалить модуль')}</div></div><div class="lst">${m.les.map((l,j)=>`<div class="li"><span class="cap" style="width:16px">${j+1}</span><div><a href="#/t/lesson/${c.id}/${m.id}/${l.id}" style="color:inherit;text-decoration:none"><h3>${esc(l.title)}</h3></a><span class="cap">${l.mats.length} материалов${l.text?' · есть конспект':''}</span></div><div class="ab">${ib('edit',`location.hash='#/t/lesson/${c.id}/${m.id}/${l.id}'`,'Редактировать урок')}${ib('up',`mvL('${c.id}','${m.id}',${j},-1)`,'Выше')}${ib('down',`mvL('${c.id}','${m.id}',${j},1)`,'Ниже')}${ib('trash',`delL('${c.id}','${m.id}','${l.id}')`,'Удалить урок')}</div></div>`).join('')}</div><button class="btn sm s2" style="margin-top:8px" onclick="addL('${c.id}','${m.id}')">${I('plus')}Добавить урок</button></div>`;
+const T={
+home(){const A=st.courses,pl=pubs().reduce((a,c)=>a+cnt(c).l,0),mt=A.reduce((a,c)=>a+cnt(c).f,0),rv=A.filter(c=>c.status=='review').length;
+return`<div class="hello"><h1>${st.name?'Здравствуйте, '+esc(st.name)+'!':'Обзор'}</h1><p class="mu">Ваши курсы и последняя активность.</p></div><section class="stats">${[['book',A.length,'Курсов'],['users',0,'Учеников'],['chk',pl,'Опубликованных уроков'],['file',mt,'Материалов']].map(s=>`<div class="card stat"><div class="ic">${I(s[0])}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}</section>${isA()&&rv?`<a class="card h" style="display:block;margin-bottom:16px;font-weight:700" href="#/t/review">На проверке: ${rv}. Открыть список</a>`:''}<div class="two"><section><div class="sh"><h2>Последние курсы</h2><a href="#/t/courses">Все курсы</a></div>${A.length?`<div class="card">${A.slice(0,4).map(crow).join('')}</div>`:empty('Курсов пока нет','Создайте первый курс.',`<a class="btn" href="#/t/new">Создать курс</a>`)}</section><section><div class="sh"><h2>Последняя активность</h2></div><div class="card">${st.log.length?st.log.slice(0,6).map(e=>`<div class="res"><div class="ic">${I('clock')}</div><div><h3 style="white-space:normal">${esc(e.t)}</h3><span class="cap">${fd(e.d)}</span></div></div>`).join(''):'<p class="mu">Действий пока нет.</p>'}</div></section></div>`},
+courses(tab){tab=tab||'all';const TB=[['all','Все'],['draft','Черновики'],['review','На проверке'],['pub','Опубликованные'],['hid','Скрытые']],A=st.courses.filter(c=>tab=='all'||c.status==tab);
+return`<div class="hello" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h1>Мои курсы</h1><p class="mu">Управляйте курсами и статусами публикации.</p></div><a class="btn sm" href="#/t/new">${I('plus')}Создать курс</a></div><div class="tabs">${TB.map(t=>`<a class="${t[0]==tab?'on':''}" href="#/t/courses/${t[0]}">${t[1]}</a>`).join('')}</div>${A.length?`<div class="g2">${A.map(ccard).join('')}</div>`:empty('Здесь пока пусто',tab=='all'?'Создайте первый курс.':'Нет курсов с таким статусом.')}`},
+new(){_cv=0;return`<div class="hello"><h1>Создать курс</h1><p class="mu">Заполните основные данные. Структуру и уроки добавите на следующем шаге.</p></div><div class="card" style="max-width:640px">${form({})}<button class="btn" onclick="mkCourse()">Создать черновик</button></div>`},
+edit(id){const c=C(id);if(!c)return nf();_cv=c.cv||0;const n=cnt(c);
+return`<button class="back" onclick="location.hash='#/t/courses'">${I('back')}К курсам</button><div class="head" style="flex-wrap:wrap;justify-content:space-between"><div style="display:flex;gap:10px;align-items:center"><h1>${esc(c.title)}</h1>${sbd(c.status)}</div><div style="display:flex;gap:8px;flex-wrap:wrap">${acts(c)}</div></div><p class="note">${n.m} модулей · ${n.l} уроков · ${n.f} материалов · изменено ${fd(c.upd)}. Структура сохраняется автоматически.</p><div class="card pg"><h2 style="margin-bottom:10px">Основные данные</h2>${form(c)}<button class="btn" onclick="saveC('${id}')">Сохранить черновик</button></div><div class="sh"><h2>Структура курса</h2><button class="btn sm" onclick="addM('${id}')">${I('plus')}Добавить модуль</button></div>${c.mods.length?c.mods.map((m,i)=>mcard(c,m,i)).join(''):empty('Модулей пока нет','Добавьте первый модуль, затем уроки.')}`},
+lesson(cid,mid,lid){const c=C(cid),m=c&&MD(c,mid),l=m&&m.les.find(x=>x.id==lid);if(!l)return nf();const a=`'${cid}','${mid}','${lid}'`;
+return`<button class="back" onclick="location.hash='#/t/edit/${cid}'">${I('back')}К курсу «${esc(c.title)}»</button><div class="g2"><div class="card"><span class="cap">${esc(m.title)}</span><label style="display:block;margin-top:6px">Название урока<input class="fi" id="l-t" value="${esc(l.title)}" onchange="svL(${a})"></label><label>Текстовый конспект<textarea class="fi" id="l-x" style="min-height:220px" onchange="svL(${a})">${esc(l.text)}</textarea></label><button class="btn" onclick="svL(${a},1)">Сохранить урок</button></div><div class="card"><h2 style="margin-bottom:4px">Материалы</h2><p class="note">Файлы пока не отправляются на сервер: запоминаются имя и размер. Загрузка в Supabase Storage будет на следующем этапе.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${Object.keys(KD).map(k=>`<button class="btn sm s2" onclick="pick(${a},'${k}')">${I(KD[k][1])}${KD[k][0]}</button>`).join('')}</div>${l.mats.length?l.mats.map(f=>`<div class="res"><div class="ic">${I(KD[f.k][1])}</div><div><h3>${esc(f.name)}</h3><span class="cap">${sz(f.size)} · ${KD[f.k][0]}</span></div><span class="sc w">Ожидает загрузки</span>${ib('trash',`delMat(${a},'${f.id}')`,'Удалить материал')}</div>`).join(''):'<p class="mu">Материалов пока нет.</p>'}</div></div>`},
+students(){return`<div class="hello"><h1>Ученики</h1></div>${empty('Учеников пока нет','Здесь появятся ученики, записанные на ваши курсы. Список подключится вместе с базой данных.')}`},
+tests(){return`<div class="hello"><h1>Тесты</h1></div>${empty('Тестов пока нет','Конструктор тестов будет добавлен отдельным этапом.',`<a class="btn" href="#/t/courses">К курсам</a>`)}`},
+stats(){const A=st.courses,t=Math.max(1,A.length),T2=cnt({mods:A.flatMap(c=>c.mods)});return`<div class="hello"><h1>Статистика</h1><p class="mu">Сводка по вашим курсам.</p></div><section class="stats">${[['book',A.length,'Курсов'],['grid',T2.m,'Модулей'],['chk',T2.l,'Уроков'],['file',T2.f,'Материалов']].map(s=>`<div class="card stat"><div class="ic">${I(s[0])}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}</section><div class="card"><h2 style="margin-bottom:10px">Курсы по статусам</h2>${Object.keys(ST).map(k=>{const n=A.filter(c=>c.status==k).length;return`<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px"><span>${ST[k][0]}</span><span>${n}</span></div><div class="bar"><i data-w="${Math.round(n/t*100)}"></i></div></div>`}).join('')}</div>`},
+review(){if(!isA())return deny();const A=st.courses.filter(c=>c.status=='review');return`<div class="hello"><h1>Проверка курсов</h1><p class="mu">Курсы, отправленные преподавателями на публикацию.</p></div>${A.length?`<div class="g2">${A.map(c=>`<div class="card"><div class="head">${cov(c)}<div><h3>${esc(c.title)}</h3><p class="cap">${esc(c.teacher)} · ${cnt(c).l} уроков</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm s2" href="#/t/edit/${c.id}">Открыть</a>${bt(c.id,'pub','Опубликовать','')}${bt(c.id,'draft','Вернуть')}</div></div>`).join('')}</div>`:empty('Очередь пуста','Нет курсов на проверке.')}`}};
+const cc=c=>`<a class="card sub h" href="#/course/${c.id}"><div class="r">${cov(c)}<div><h3>${esc(c.title)}</h3><p>${esc(c.teacher)}</p></div></div><span class="cap">${sub(c.subj).name} · ${LV[c.lv||0]} · ${cnt(c).l} уроков</span></a>`;
+const _s=P.subjects;P.subjects=()=>_s()+(pubs().length?`<div class="sh" style="margin-top:20px"><h2>Курсы преподавателей</h2></div><div class="subs">${pubs().map(cc).join('')}</div>`:'');
+P.course=id=>{const c=C(id);if(!c||c.status!='pub')return nf();return`${back1}<div class="card pg"><div class="head">${cov(c)}<div><h1>${esc(c.title)}</h1><p class="cap">${sub(c.subj).name} · ${LV[c.lv||0]} · ${esc(c.teacher)}</p></div></div><p class="mu">${esc(c.desc)||'Описание не указано.'}</p></div><div class="g2">${c.mods.map((m,i)=>`<div class="card"><h2>Модуль ${i+1}. ${esc(m.title)}</h2>${m.les.map(l=>`<details><summary>${esc(l.title)}</summary><p class="mu" style="margin-top:8px;white-space:pre-wrap">${esc(l.text)||'Конспект пока не добавлен.'}</p>${l.mats.map(f=>`<p class="cap" style="margin-top:6px">${esc(f.name)} · ${KD[f.k][0]}</p>`).join('')}</details>`).join('')}</div>`).join('')}</div>`};
+const _p=P.profile;P.profile=()=>_p()+`<div class="card" style="margin-top:12px;max-width:640px"><h2 style="margin-bottom:4px">Безопасность</h2><p class="note">Сессия защищена Supabase Auth.</p><button class="btn rd" onclick="lhSignOut()">Выйти из аккаунта</button></div>`;
+function nav(k){const N=isT()?[['t','Обзор','Обзор','grid'],['t/courses','Мои курсы','Курсы','book'],['t/new','Создать курс','Создать','plus'],['t/students','Ученики','Ученики','users'],['t/tests','Тесты','Тесты','test'],['t/stats','Статистика','Стат.','trend'],...(isA()?[['t/review','Проверка','Проверка','shield']]:[]),['profile','Профиль','Профиль','user']]:[['home','Главная','Главная','home'],['courses','Мои курсы','Курсы','book'],['subjects','Предметы','Предметы','grid'],['tests','Тесты','Тесты','test'],['achievements','Достижения','Награды','award'],['profile','Профиль','Профиль','user']];
+$('#nv').innerHTML=N.map(n=>`<a class="${n[0]==k?'on':''}" ${n[0]==k?'aria-current="page"':''} href="#/${n[0]=='home'?'':n[0]}">${I(n[3])}<span class="lf">${n[1]}</span><span class="ls">${n[2]}</span></a>`).join('')}
+function route(){const h=(location.hash||'#/').slice(2).split('/').filter(Boolean),r=h[0]||'home';let html,k;
+if(r=='t'){if(!isT()){html=deny();k='home'}else{const f=T[h[1]||'home'];html=f?f(h[2],h[3],h[4]):nf();k='t'+(h[1]?'/'+(['edit','lesson'].includes(h[1])?'courses':h[1]):'')}}
+else if(isT()&&r!='profile'){location.hash='#/t';return}
+else{html=P[r]?P[r](h[1],h[2],h[3]):nf();k={subject:'subjects',lesson:'subjects',course:'subjects'}[r]||r}
+$('#v').innerHTML=html;nav(k);const n=st.name;$('#av').innerHTML=n?n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():I('user');$('#rl').textContent=isA()?'Администратор':isT()?'Преподаватель':'';
+requestAnimationFrame(()=>setTimeout(()=>{document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');document.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%')},60))}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+</script></body></html>
+
+
+<script>
+/*
+ * Supabase Auth integration (Login + Password without email).
+ * Add your Supabase Project URL and anon/publishable key below.
+ * Never put a service_role key in this HTML file.
+ */
+const LH_SUPABASE_URL = "https://yvqcnfduvusulovzdkql.supabase.co";
+const LH_SUPABASE_ANON_KEY = "sb_publishable_oSSG4DJdHZNCivtA_sNGDw_DcyWAs_7";
+const LH_LOGIN_DOMAIN = "login.lingohub.local";
+let lhClient = null;
+let lhSession = null;
+let lhAuthReady = false;
+
+function lhNormalizeLogin(raw){
+  return String(raw||'').trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
+}
+function lhLoginToInternalEmail(login){
+  return `${login}@${LH_LOGIN_DOMAIN}`;
+}
+function lhLoginFromEmailOrMeta(email, metaLogin, profileLogin){
+  if(profileLogin) return String(profileLogin).trim().toLowerCase();
+  if(metaLogin) return String(metaLogin).trim().toLowerCase();
+  if(email && email.endsWith('@'+LH_LOGIN_DOMAIN)) return email.split('@')[0];
+  return '';
+}
+
+function lhShow(which){
+  ['login','register','reset'].forEach(k=>{const el=document.getElementById('auth-'+k);el.hidden=(k!==which)});
+  lhAuthMessage('', '');
+}
+function lhAuthMessage(error, info){
+  const e=document.getElementById('lh-auth-error'), i=document.getElementById('lh-auth-info');
+  e.textContent=error||''; e.style.display=error?'block':'none';
+  i.textContent=info||''; i.style.display=info?'block':'none';
+}
+function lhAuthScreen(message){
+  document.body.classList.remove('auth-check');document.body.classList.add('auth-screen');
+  document.getElementById('auth-root').style.display='flex';
+  document.getElementById('logout').style.display='none';
+  if(message)lhAuthMessage(message,'');
+}
+function lhAppScreen(){
+  document.body.classList.remove('auth-check','auth-screen');
+  document.getElementById('auth-root').style.display='none';
+  document.getElementById('logout').style.display='inline-block';
+}
+function lhConfigReady(){
+  return LH_SUPABASE_URL.startsWith('https://') &&
+    !LH_SUPABASE_URL.includes('YOUR_') &&
+    LH_SUPABASE_ANON_KEY.length>20 &&
+    !LH_SUPABASE_ANON_KEY.includes('YOUR_');
+}
+async function lhLoadProfile(user){
+  const {data,error}=await lhClient.from('profiles').select('*').eq('id',user.id).maybeSingle();
+  if(error) throw error;
+  if(!data) throw new Error('Профиль не найден. Проверь SQL-скрипт и триггер создания профиля в Supabase.');
+  st.name=[data.first_name,data.last_name].filter(Boolean).join(' ') || user.user_metadata?.first_name || '';
+  st.login=lhLoginFromEmailOrMeta(user.email, user.user_metadata?.login, data.login);
+  st.role=['student','teacher','admin'].includes(data.role)?data.role:'student';
+  st.authUserId=user.id;
+  save();
+}
+async function lhActivate(session){
+  lhSession=session;
+  if(!session?.user){lhAuthScreen();return}
+  try{
+    await lhLoadProfile(session.user);
+    lhAppScreen();
+    if(st.role==='teacher'||st.role==='admin'){
+      if(!location.hash.startsWith('#/t'))location.hash='#/t';
+    }else if(location.hash.startsWith('#/t')){
+      location.hash='#/';
+    }
+    route();
+  }catch(err){
+    lhAuthScreen('Не удалось загрузить профиль: '+(err.message||'ошибка'));
+  }
+}
+async function lhLogin(ev){
+  ev.preventDefault(); if(!lhClient){lhAuthMessage('Сначала добавь URL и anon key проекта Supabase в начало блока авторизации.','');return}
+  const login=lhNormalizeLogin(document.getElementById('lh-login').value);
+  const password=document.getElementById('lh-password').value;
+  if(login.length<3){lhAuthMessage('Логин должен содержать минимум 3 символа (латиница, цифры, _ или .).','');return}
+  const email=lhLoginToInternalEmail(login);
+  lhAuthMessage('','Выполняется вход…');
+  const {data,error}=await lhClient.auth.signInWithPassword({email,password});
+  if(error){lhAuthMessage(error.message,'');return}
+  await lhActivate(data.session);
+}
+async function lhRegister(ev){
+  ev.preventDefault(); if(!lhClient){lhAuthMessage('Сначала добавь URL и anon key проекта Supabase в начало блока авторизации.','');return}
+  const first_name=document.getElementById('lh-first').value.trim(),last_name=document.getElementById('lh-last').value.trim();
+  const login=lhNormalizeLogin(document.getElementById('lh-reg-login').value);
+  const password=document.getElementById('lh-reg-password').value;
+  const requested_role=document.getElementById('lh-requested-role').value;
+  if(login.length<3){lhAuthMessage('Логин должен содержать минимум 3 символа (латиница, цифры, _ или .).','');return}
+  const email=lhLoginToInternalEmail(login);
+  lhAuthMessage('','Создаём аккаунт…');
+  const {data,error}=await lhClient.auth.signUp({email,password,options:{data:{first_name,last_name,login,requested_role}}});
+  if(error){lhAuthMessage(error.message,'');return}
+  if(data.session) await lhActivate(data.session);
+  else {lhShow('login');lhAuthMessage('', 'Аккаунт создан. Теперь войди под своим логином и паролем.');}
+}
+async function lhSignOut(){
+  if(lhClient) await lhClient.auth.signOut();
+  lhSession=null;st.role='student';st.name='';st.login='';save();location.hash='#/';lhAuthScreen();
+}
+async function lhBoot(){
+  document.body.classList.add('auth-check');
+  if(!lhConfigReady()){
+    lhAuthScreen('Авторизация подготовлена, но ещё не подключена. Вставь Supabase Project URL и anon/publishable key в блоке LH_SUPABASE_URL и LH_SUPABASE_ANON_KEY.');
+    lhShow('login');return;
+  }
+  try{
+    lhClient=window.supabase.createClient(LH_SUPABASE_URL,LH_SUPABASE_ANON_KEY);
+    const {data,error}=await lhClient.auth.getSession();
+    if(error)throw error;
+    await lhActivate(data.session);
+    lhClient.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>lhActivate(session),0)});
+  }catch(err){lhAuthScreen('Ошибка подключения Supabase: '+(err.message||'проверь настройки проекта'))}
+}
+lhShow('login');
+lhBoot();
+</script>
