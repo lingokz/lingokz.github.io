@@ -1488,28 +1488,49 @@ function lhSetGate(showAuth) {
 const lhEmailFromLogin = login => `${lhNormalizeLogin(login)}@lingohub.com`;
 
 async function lhLoadProfile(user, fallbackLogin) {
-  const meta = (user && user.user_metadata) || {};
-  const login = lhNormalizeLogin(
-    (user && user.email ? user.email.split('@')[0] : '') || fallbackLogin || meta.username || ''
-  );
-  let profile = null;
-
-  if(user && user.id) {
-    const { data, error } = await sb
-      .from('profiles')
-      .select('username, role')
-      .eq('id', user.id)
-      .maybeSingle();
-
-    if(error) console.warn('Profile lookup failed:', error.message);
-    else profile = data;
+  if(!sb || !user || !user.id) {
+    throw new Error('Нет активной сессии Supabase. Выйди и войди снова.');
   }
 
-  st.login = (profile && profile.username) || login;
+  const meta = user.user_metadata || {};
+  const login = lhNormalizeLogin(
+    (user.email ? user.email.split('@')[0] : '') || fallbackLogin || meta.username || ''
+  );
+
+  // Важно: профиль ищется по UUID текущего Auth-пользователя.
+  // Роль из HTML/localStorage/user_metadata не используется как источник прав.
+  const { data: profile, error } = await sb
+    .from('profiles')
+    .select('id, username, role')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if(error) {
+    console.error('LINGO HUB profile query failed:', {
+      message: error.message, code: error.code, details: error.details,
+      hint: error.hint, project: SB_URL
+    });
+    throw new Error(
+      'Не удалось прочитать роль из Supabase profiles: ' + error.message +
+      '. Проверь URL проекта и SELECT-доступ для authenticated.'
+    );
+  }
+
+  if(!profile) {
+    console.error('No profiles row for authenticated user:', user.id, 'Project:', SB_URL);
+    throw new Error(
+      'В подключённом Supabase не найден профиль для этого аккаунта. ' +
+      'Возможно, HTML подключён к другому проекту. Проверь Project URL.'
+    );
+  }
+
+  if(!['admin', 'teacher', 'student'].includes(profile.role)) {
+    throw new Error('В profiles указана неизвестная роль: ' + String(profile.role));
+  }
+
+  st.login = profile.username || login;
   st.name = [meta.first_name, meta.last_name].filter(Boolean).join(' ') || st.name || st.login;
-  // Роль берём из profiles, а не из редактируемых пользователем metadata.
-  st.role = profile && ['admin', 'teacher', 'student'].includes(profile.role)
-    ? profile.role : 'student';
+  st.role = profile.role;
   save();
 }
 
@@ -1535,7 +1556,7 @@ async function lhLogin(ev) {
     toast('Вход выполнен');
   } catch(e) {
     console.error(e);
-    lhAuthError('Не удалось загрузить профиль. Проверь подключение Supabase и таблицу profiles.');
+    lhAuthError(e && e.message ? e.message : 'Не удалось загрузить профиль из Supabase.');
   }
 }
 
@@ -1604,7 +1625,10 @@ async function lhCheckSession() {
       lhSetGate(true);
     }
   } catch(e) {
+    console.error('LINGO HUB session/profile error:', e);
     lhSetGate(true);
+    lhShow('login');
+    lhAuthError(e && e.message ? e.message : 'Не удалось восстановить профиль. Войди снова.');
   }
 }
 
