@@ -156,6 +156,64 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .top-dd-item svg{color:var(--blue)}
 @media(min-width:640px){.top-dd-menu{left:20px}}
 
+
+/* ==================== LINGO HUB UI refinement ==================== */
+:root{--radius-card:16px;--shadow-card:0 2px 8px rgba(16,29,56,.045);--shadow-hover:0 10px 28px rgba(16,29,56,.09)}
+body{letter-spacing:-.008em}
+header{box-shadow:0 1px 0 rgba(16,29,56,.025)}
+.brand{letter-spacing:.035em}
+.card{border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.card.h:hover,.card:hover.h{box-shadow:var(--shadow-hover)}
+.btn{min-height:42px;border-radius:11px}
+.btn:active,.ib:active,.ib2:active{transform:scale(.98)}
+input,textarea,select{accent-color:var(--blue)}
+:where(input,textarea,select,button,a):focus-visible{outline:3px solid rgba(96,165,250,.55);outline-offset:2px}
+.hello{margin-bottom:18px}
+.hello p{max-width:720px;line-height:1.6}
+.sh{margin-bottom:12px}
+.stats{gap:12px}
+.stat{min-height:76px}
+.stat .ic{width:38px;height:38px}
+.subs{gap:12px}
+.sub{min-height:142px;justify-content:space-between}
+.sub h3{line-height:1.35}
+.sub p{line-height:1.45}
+.bar{height:7px}
+.t-opt{min-height:48px;line-height:1.45}
+.t-opt:focus-within{outline:2px solid var(--sky);outline-offset:2px}
+.q-box{border-radius:14px}
+.auth-wrap{border-radius:24px}
+.auth-form input,.auth-form select{border-radius:12px}
+.auth-aside{background:var(--navy)}
+.catalog-tools{display:flex;gap:10px;align-items:center;margin:0 0 16px}
+.catalog-search{height:46px;min-width:0;flex:1;padding:0 14px 0 42px;border:1px solid var(--bd);border-radius:12px;background:var(--sf);color:var(--tx);font:inherit;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.catalog-search:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.catalog-search-wrap{position:relative;flex:1;min-width:0}
+.catalog-search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none}
+.catalog-item[hidden]{display:none!important}
+.catalog-no-results{display:none;margin-top:12px}
+.catalog-no-results.show{display:block}
+@media(max-width:639px){
+  main{padding-left:14px;padding-right:14px}
+  .card{border-radius:14px}
+  .stats{gap:9px}
+  .stat{padding:11px;gap:8px}
+  .stat b{font-size:17px}
+  .stat .ic{width:32px;height:32px}
+  nav a{padding-top:5px}
+  .catalog-tools{position:sticky;top:calc(var(--hd) + env(safe-area-inset-top,0px) + 8px);z-index:10;background:var(--bg);padding:4px 0}
+  .auth-aside{border-radius:0}
+}
+@media(min-width:640px){
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .catalog-item .sub{height:100%}
+}
+@media(min-width:1024px){
+  .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  main{max-width:1440px}
+}
+@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body class="auth-check">
@@ -180,7 +238,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
 <symbol id="read" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-3-9-3v15c4 0 7 1 9 3 2-2 5-3 9-3V3c-4 0-7 1-9 3zM12 6v15"/></symbol>
 <symbol id="bars" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
-<symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="chk2" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 4.500a3.500 3.500 0 010 7M18 14.800c2.500.6 4 2.300 4 5.200"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol><symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol><symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M21 16l-5-5-9 9"/></symbol><symbol id="pres" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 004.2 4.2"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol></defs></svg>
+<symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="chk2" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 4.500a3.500 3.500 0 010 7M18 14.800c2.500.6 4 2.300 4 5.200"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4"/></symbol><symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol><symbol id="up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol><symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol><symbol id="video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></symbol><symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="M21 16l-5-5-9 9"/></symbol><symbol id="pres" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0112 5c6.5 0 10 7 10 7a17 17 0 01-3.2 4.2M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7c1.7 0 3.2-.4 4.5-1M9.9 9.9a3 3 0 004.2 4.2"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></symbol></defs></svg>
 <header>
   <div class="top-dd">
     <button class="ib" id="menu-btn" type="button" aria-label="Меню разделов" aria-expanded="false" onclick="lhToggleTopMenu(event)"><svg class="i"><use href="#menu"/></svg></button>
@@ -192,7 +250,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   </div>
   <a class="brand" href="#/" style="text-decoration:none;color:inherit"><svg><use href="#logo"/></svg>LINGO HUB</a><span class="rl" id="rl"></span><div class="sp"></div><button class="ib" id="theme-btn" aria-label="Переключить тему" title="Переключить тему" onclick="lhToggleTheme()"><svg class="i"><use href="#moon"/></svg></button><button class="ib" aria-label="Уведомления" onclick="toast('Новых уведомлений нет')"><svg class="i"><use href="#bell"/></svg><span class="dot"></span></button><button class="av" id="av" aria-label="Профиль" onclick="location.hash='#/profile'"></button><button id="logout" type="button" onclick="lhSignOut()"><svg class="i"><use href="#out"/></svg><span>Выйти</span></button></header>
 <nav id="nv" aria-label="Основная навигация"></nav>
-<main id="v"></main><div id="toast" role="status"></div>
+<main id="v"></main><div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="auth-root" aria-live="polite" style="position:relative">
   <button class="ib" id="auth-theme-btn" type="button" aria-label="Переключить тему" title="Переключить тему" onclick="lhToggleTheme()" style="position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:50;margin:0"><svg class="i"><use href="#moon"/></svg></button>
   <div class="auth-wrap">
@@ -230,7 +288,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
           <div class="au-f"><div class="auth-row"><div><label for="lh-first">Имя</label><div class="au-fld"><input id="lh-first" required autocomplete="given-name" style="padding-left:14px"></div></div><div><label for="lh-last">Фамилия</label><div class="au-fld"><input id="lh-last" required autocomplete="family-name" style="padding-left:14px"></div></div></div></div>
           <div class="au-f"><label for="lh-reg-login">Логин</label><div class="au-fld"><svg class="i"><use href="#user"/></svg><input id="lh-reg-login" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required minlength="3" placeholder="Латиница, цифры, _ или ."></div></div>
           <div class="au-f"><label for="lh-reg-password">Пароль</label><div class="au-fld"><svg class="i"><use href="#lock"/></svg><input id="lh-reg-password" class="pw" type="password" autocomplete="new-password" minlength="6" required placeholder="Не менее 6 символов"><button class="au-eye" type="button" aria-label="Показать пароль" aria-pressed="false" onclick="lhTogglePw(this)"><svg class="i"><use href="#eye"/></svg></button></div></div>
-          <div class="au-f"><label for="lh-requested-role">Кто вы?</label><div class="au-fld"><svg class="i"><use href="#users"/></svg><select id="lh-requested-role"><option value="student">Ученик</option><option value="teacher">Преподаватель</option></select></div></div>
+          <p class="cap" style="margin-top:14px;line-height:1.55">Новый аккаунт создаётся с ролью ученика. Доступ преподавателя назначается администратором.</p>
           <button class="btn au-submit" type="submit">Зарегистрироваться <svg class="i"><use href="#arrow"/></svg></button>
         </form>
         <div class="au-switch">Уже есть аккаунт?<button type="button" onclick="lhShow('login')">Войти</button></div>
@@ -337,7 +395,8 @@ const xp = () => {
   x += st.done.filter(k => validKeys.has(k)).length * 10;
   const validTestIds = new Set(pubTests().map(t => t.id));
   const validQuizIds = new Set(pubs().flatMap(c => courseLessons(c).filter(x => x.lesson.quiz && x.lesson.quiz.length).map(x => `quiz:${c.id}:${x.mid}:${x.lid}`)));
-  x += st.testResults.filter(r => validTestIds.has(r.testId) || validQuizIds.has(r.testId)).length * 20;
+  const rewardedTests = new Set(st.testResults.filter(r => validTestIds.has(r.testId) || validQuizIds.has(r.testId)).map(r => r.testId));
+  x += rewardedTests.size * 20;
   return x;
 };
 const lvl = () => Math.floor(xp() / 100) + 1;
@@ -446,8 +505,8 @@ const P = {
 
   subjects() {
     const published = pubs();
-    return `<div class="hello"><h1>Каталог курсов</h1><p class="mu">Все опубликованные курсы преподавателей.</p></div>
-    ${published.length ? `<div class="subs">${published.map(scCard).join('')}</div>` : empty('Каталог пуст', 'Преподаватели ещё не опубликовали курсы.')}`;
+    return `<div class="hello"><h1>Каталог курсов</h1><p class="mu">Найдите подходящий курс и продолжайте обучение в удобном темпе.</p></div>
+    ${published.length ? `<div class="catalog-tools"><div class="catalog-search-wrap">${I('search')}<input class="catalog-search" id="catalog-search" type="search" autocomplete="off" placeholder="Поиск по курсу, предмету или преподавателю" aria-label="Поиск курсов" oninput="filterCatalog(this.value)"></div><span class="cap" id="catalog-count">${published.length} курсов</span></div><div class="subs catalog-grid">${published.map(c=>`<div class="catalog-item" data-search="${esc([c.title,c.teacher,catOf(c.subj).name,c.desc||''].join(' ').toLocaleLowerCase('ru'))}">${scCard(c)}</div>`).join('')}</div><div class="card catalog-no-results" id="catalog-no-results"><h3>Ничего не найдено</h3><p class="mu" style="margin-top:5px">Попробуйте изменить поисковый запрос.</p></div>` : empty('Каталог пока пуст', 'Преподаватели ещё не опубликовали курсы.')}`;
   },
 
   course(id) {
@@ -659,6 +718,21 @@ const P = {
     </div>`;
   }
 };
+
+function filterCatalog(value) {
+  const q = String(value || '').trim().toLocaleLowerCase('ru');
+  const items = Array.from(document.querySelectorAll('.catalog-item'));
+  let count = 0;
+  items.forEach(item => {
+    const match = !q || (item.dataset.search || '').includes(q);
+    item.hidden = !match;
+    if(match) count++;
+  });
+  const label = document.getElementById('catalog-count');
+  if(label) label.textContent = `${count} из ${items.length}`;
+  const emptyState = document.getElementById('catalog-no-results');
+  if(emptyState) emptyState.classList.toggle('show', count === 0 && items.length > 0);
+}
 
 // ==================== ЛОГИКА ТЕСТОВ ====================
 function selectTestOpt(tid, qi, oi) {
@@ -1357,8 +1431,8 @@ function lhToggleTheme() {
 lhApplyTheme();
 
 // ==================== AUTH (Supabase) ====================
-const SB_URL = 'https://YOUR-PROJECT.supabase.co';
-const SB_KEY = 'YOUR-ANON-KEY';
+const SB_URL = 'https://bgmbcghsnxzligrvllus.supabase.co';
+const SB_KEY = 'sb_publishable_HYFsn6HIbIx2H9G6DLtu5Q_FenCKivb';
 let sb = null;
 try { if(window.supabase && SB_URL && SB_KEY && !SB_URL.includes('YOUR-PROJECT')) sb = window.supabase.createClient(SB_URL, SB_KEY); } catch(e) { console.warn('Supabase init failed', e); }
 
@@ -1418,10 +1492,7 @@ async function lhLogin(ev) {
   if(pass.length < 6) { lhAuthError('Пароль не менее 6 символов'); return; }
 
   if(!sb) {
-    // Демо-режим без Supabase: пускаем локально
-    st.login = login; st.name = st.name || login; save();
-    lhSetGate(false); route();
-    toast('Демо-вход выполнен (без Supabase)');
+    lhAuthError('Supabase не подключён. Укажите URL проекта и publishable/anon key в настройках сайта.');
     return;
   }
   try {
@@ -1429,9 +1500,11 @@ async function lhLogin(ev) {
     const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
     if(error) { lhAuthError('Неверный логин или пароль'); return; }
     st.login = login;
-    const meta = (data && data.user && data.user.user_metadata) || {};
-    st.name = st.name || [meta.first_name, meta.last_name].filter(Boolean).join(' ') || login;
-    st.role = meta.role || st.role || 'student';
+    const user = data && data.user;
+    const meta = (user && user.user_metadata) || {};
+    const trustedRole = user && user.app_metadata && user.app_metadata.role;
+    st.name = [meta.first_name, meta.last_name].filter(Boolean).join(' ') || st.name || login;
+    st.role = trustedRole === 'admin' || trustedRole === 'teacher' ? trustedRole : 'student';
     save();
     lhSetGate(false); route();
     toast('Вход выполнен');
@@ -1447,15 +1520,13 @@ async function lhRegister(ev) {
   const last = document.getElementById('lh-last').value.trim();
   const login = lhNormalizeLogin(document.getElementById('lh-reg-login').value);
   const pass = document.getElementById('lh-reg-password').value;
-  const role = document.getElementById('lh-requested-role').value;
+  const role = 'student';
   if(!first || !last) { lhAuthError('Укажите имя и фамилию'); return; }
   if(login.length < 3) { lhAuthError('Логин слишком короткий'); return; }
   if(pass.length < 6) { lhAuthError('Пароль не менее 6 символов'); return; }
 
   if(!sb) {
-    st.login = login; st.name = (first+' '+last).trim(); st.role = role; save();
-    lhSetGate(false); route();
-    toast('Демо-регистрация выполнена (без Supabase)');
+    lhAuthError('Supabase не подключён. Укажите URL проекта и publishable/anon key в настройках сайта.');
     return;
   }
   try {
@@ -1485,18 +1556,20 @@ async function lhSignOut() {
 
 async function lhCheckSession() {
   if(!sb) {
-    // Демо-режим сохраняет вход между перезагрузками страницы.
-    if(st.login) { lhSetGate(false); route(); }
-    else { lhSetGate(true); lhShow('login'); }
+    lhSetGate(true);
+    lhShow('login');
+    lhAuthInfo('Платформа ожидает подключения Supabase Auth. Демо-вход отключён, чтобы аккаунты и роли не обходили авторизацию.');
     return;
   }
   try {
     const { data } = await sb.auth.getSession();
     if(data && data.session) {
-      const meta = data.session.user.user_metadata || {};
-      st.login = (data.session.user.email || '').replace('@lingohub.local','');
-      st.name = st.name || [meta.first_name, meta.last_name].filter(Boolean).join(' ') || st.login;
-      st.role = meta.role || st.role || 'student';
+      const user = data.session.user;
+      const meta = user.user_metadata || {};
+      const trustedRole = user.app_metadata && user.app_metadata.role;
+      st.login = (user.email || '').replace('@lingohub.local','');
+      st.name = [meta.first_name, meta.last_name].filter(Boolean).join(' ') || st.name || st.login;
+      st.role = trustedRole === 'admin' || trustedRole === 'teacher' ? trustedRole : 'student';
       save();
       lhSetGate(false); route();
     } else {
