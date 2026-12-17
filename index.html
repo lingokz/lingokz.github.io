@@ -1483,6 +1483,36 @@ function lhSetGate(showAuth) {
   document.body.classList.toggle('auth-check', false);
 }
 
+// Supabase Auth требует email-формат. Пользователь вводит только логин;
+// этот технический адрес не является почтовым ящиком.
+const lhEmailFromLogin = login => `${lhNormalizeLogin(login)}@lingohub.com`;
+
+async function lhLoadProfile(user, fallbackLogin) {
+  const meta = (user && user.user_metadata) || {};
+  const login = lhNormalizeLogin(
+    (user && user.email ? user.email.split('@')[0] : '') || fallbackLogin || meta.username || ''
+  );
+  let profile = null;
+
+  if(user && user.id) {
+    const { data, error } = await sb
+      .from('profiles')
+      .select('username, role')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if(error) console.warn('Profile lookup failed:', error.message);
+    else profile = data;
+  }
+
+  st.login = (profile && profile.username) || login;
+  st.name = [meta.first_name, meta.last_name].filter(Boolean).join(' ') || st.name || st.login;
+  // Роль берём из profiles, а не из редактируемых пользователем metadata.
+  st.role = profile && ['admin', 'teacher', 'student'].includes(profile.role)
+    ? profile.role : 'student';
+  save();
+}
+
 async function lhLogin(ev) {
   if(ev) ev.preventDefault();
   lhAuthError('');
@@ -1496,20 +1526,16 @@ async function lhLogin(ev) {
     return;
   }
   try {
-    const email = login + '@lingohub.local';
-    const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+    const { data, error } = await sb.auth.signInWithPassword({
+      email: lhEmailFromLogin(login), password: pass
+    });
     if(error) { lhAuthError('Неверный логин или пароль'); return; }
-    st.login = login;
-    const user = data && data.user;
-    const meta = (user && user.user_metadata) || {};
-    const trustedRole = user && user.app_metadata && user.app_metadata.role;
-    st.name = [meta.first_name, meta.last_name].filter(Boolean).join(' ') || st.name || login;
-    st.role = trustedRole === 'admin' || trustedRole === 'teacher' ? trustedRole : 'student';
-    save();
+    await lhLoadProfile(data && data.user, login);
     lhSetGate(false); route();
     toast('Вход выполнен');
   } catch(e) {
-    lhAuthError('Ошибка соединения с сервером');
+    console.error(e);
+    lhAuthError('Не удалось загрузить профиль. Проверь подключение Supabase и таблицу profiles.');
   }
 }
 
@@ -1523,6 +1549,7 @@ async function lhRegister(ev) {
   const role = 'student';
   if(!first || !last) { lhAuthError('Укажите имя и фамилию'); return; }
   if(login.length < 3) { lhAuthError('Логин слишком короткий'); return; }
+  if(!/^[a-z0-9_.-]{3,30}$/.test(login)) { lhAuthError('Логин: 3–30 символов, латиница, цифры, точка, дефис или _'); return; }
   if(pass.length < 6) { lhAuthError('Пароль не менее 6 символов'); return; }
 
   if(!sb) {
@@ -1530,16 +1557,22 @@ async function lhRegister(ev) {
     return;
   }
   try {
-    const email = login + '@lingohub.local';
     const { data, error } = await sb.auth.signUp({
-      email, password: pass,
-      options: { data: { first_name: first, last_name: last, role } }
+      email: lhEmailFromLogin(login),
+      password: pass,
+      options: { data: { username: login, first_name: first, last_name: last } }
     });
     if(error) { lhAuthError(error.message || 'Не удалось зарегистрироваться'); return; }
-    st.login = login; st.name = (first+' '+last).trim(); st.role = role; save();
-    if(data && data.session) { lhSetGate(false); route(); toast('Регистрация выполнена'); }
-    else { lhAuthInfo('Аккаунт создан. Если требуется подтверждение — проверьте почту.'); lhShow('login'); }
+
+    if(data && data.user && data.session) {
+      await lhLoadProfile(data.user, login);
+      lhSetGate(false); route(); toast('Регистрация выполнена');
+    } else {
+      lhAuthInfo('Аккаунт создан, но Supabase ожидает подтверждение email. Для входа только по логину отключи Confirm email в Authentication → Providers → Email.');
+      lhShow('login');
+    }
   } catch(e) {
+    console.error(e);
     lhAuthError('Ошибка соединения с сервером');
   }
 }
@@ -1565,12 +1598,7 @@ async function lhCheckSession() {
     const { data } = await sb.auth.getSession();
     if(data && data.session) {
       const user = data.session.user;
-      const meta = user.user_metadata || {};
-      const trustedRole = user.app_metadata && user.app_metadata.role;
-      st.login = (user.email || '').replace('@lingohub.local','');
-      st.name = [meta.first_name, meta.last_name].filter(Boolean).join(' ') || st.name || st.login;
-      st.role = trustedRole === 'admin' || trustedRole === 'teacher' ? trustedRole : 'student';
-      save();
+      await lhLoadProfile(user);
       lhSetGate(false); route();
     } else {
       lhSetGate(true);
