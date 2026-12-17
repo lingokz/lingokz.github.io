@@ -360,7 +360,10 @@ const pubs = () => st.courses.filter(c => c.status === 'pub');
 const pubTests = () => st.tests.filter(t => t.status === 'pub');
 
 const logEv = t => { st.log.unshift({t, d: Date.now()}); st.log = st.log.slice(0,20); };
-const touch = (c, ev) => { if(c) c.upd = Date.now(); if(ev) logEv(ev); save(); };
+let lhSyncReady = false;
+let lhCurrentUserId = null;
+const lhSyncQueues = new Map();
+const touch = (c, ev) => { if(c) c.upd = Date.now(); if(ev) logEv(ev); save(); if(c && lhSyncReady) lhQueueSync(c); };
 const fd = ms => new Date(ms).toLocaleString('ru', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 const sbd = s => { const v = ST[s] || ST.draft; return `<span class="sc ${v[1]}">${v[0]}</span>`; };
 const sz = b => b < 1048576 ? Math.max(1, Math.round(b/1024))+' КБ' : (b/1048576).toFixed(1)+' МБ';
@@ -854,6 +857,7 @@ function delC(id) {
   st.courses = st.courses.filter(x => x.id !== id);
   logEv('Удалён курс «'+c.title+'»');
   save();
+  lhDeleteRemoteCourse(id);
   route();
 }
 
@@ -1531,7 +1535,79 @@ async function lhLoadProfile(user, fallbackLogin) {
   st.login = profile.username || login;
   st.name = [meta.first_name, meta.last_name].filter(Boolean).join(' ') || st.name || st.login;
   st.role = profile.role;
+  lhCurrentUserId = user.id;
   save();
+}
+
+// ==================== COURSES SYNC (SUPABASE) ====================
+async function lhLoadCourses() {
+  if(!sb || !lhCurrentUserId) return;
+  lhSyncReady = false;
+  const { data, error } = await sb.from('courses')
+    .select('id, local_id, data, created_by, title, subj, lv, description, teacher, cv, status, updated_at')
+    .order('updated_at', {ascending:false});
+  if(error) throw new Error('Не удалось загрузить курсы: ' + error.message);
+
+  const remote = (data || []).map(row => {
+    const c = row.data && typeof row.data === 'object' ? row.data : {};
+    return Object.assign({}, c, {
+      id: String(row.local_id || c.id || row.id),
+      title: row.title || c.title || 'Без названия',
+      subj: row.subj || c.subj || 'other',
+      lv: row.lv == null ? (c.lv || 0) : Number(row.lv),
+      desc: row.description == null ? (c.desc || '') : row.description,
+      teacher: row.teacher || c.teacher || '',
+      cv: row.cv == null ? (c.cv || 0) : Number(row.cv),
+      status: row.status || c.status || 'draft',
+      mods: Array.isArray(c.mods) ? c.mods : [],
+      _created_by: row.created_by || null
+    });
+  });
+
+  // Для администратора переносим старые локальные курсы, которых ещё нет в базе.
+  const remoteIds = new Set(remote.map(c => String(c.id)));
+  const localOnly = isA() ? st.courses.filter(c => c && !remoteIds.has(String(c.id))) : [];
+  st.courses = remote.concat(localOnly);
+  save();
+  lhSyncReady = true;
+  for(const c of localOnly) await lhQueueSync(c);
+}
+
+function lhQueueSync(course) {
+  if(!sb || !lhCurrentUserId || !lhSyncReady || !course) return Promise.resolve();
+  const key = String(course.id);
+  const previous = lhSyncQueues.get(key) || Promise.resolve();
+  const task = previous.catch(() => {}).then(async () => {
+    const payload = {
+      local_id: key,
+      title: course.title || 'Без названия',
+      subj: course.subj || 'other',
+      lv: String(course.lv == null ? 0 : course.lv),
+      description: course.desc || '',
+      teacher: course.teacher || '',
+      cv: String(course.cv == null ? 0 : course.cv),
+      status: course.status || 'draft',
+      created_by: course._created_by || lhCurrentUserId,
+      data: course,
+      updated_at: new Date().toISOString()
+    };
+    const { data, error } = await sb.from('courses').upsert(payload, {onConflict:'local_id'}).select('id, created_by').single();
+    if(error) {
+      console.error('LINGO HUB course sync error:', error);
+      toast('Не удалось сохранить курс в облаке: ' + error.message);
+      throw error;
+    }
+    if(data && data.created_by) course._created_by = data.created_by;
+  });
+  lhSyncQueues.set(key, task);
+  task.finally(() => { if(lhSyncQueues.get(key) === task) lhSyncQueues.delete(key); }).catch(() => {});
+  return task;
+}
+
+async function lhDeleteRemoteCourse(id) {
+  if(!sb || !lhCurrentUserId) return;
+  const { error } = await sb.from('courses').delete().eq('local_id', String(id));
+  if(error) { console.error('LINGO HUB course delete error:', error); toast('Не удалось удалить курс из облака: ' + error.message); }
 }
 
 async function lhLogin(ev) {
@@ -1552,6 +1628,7 @@ async function lhLogin(ev) {
     });
     if(error) { lhAuthError('Неверный логин или пароль'); return; }
     await lhLoadProfile(data && data.user, login);
+    await lhLoadCourses();
     lhSetGate(false); route();
     toast('Вход выполнен');
   } catch(e) {
@@ -1587,6 +1664,7 @@ async function lhRegister(ev) {
 
     if(data && data.user && data.session) {
       await lhLoadProfile(data.user, login);
+      await lhLoadCourses();
       lhSetGate(false); route(); toast('Регистрация выполнена');
     } else {
       lhAuthInfo('Аккаунт создан, но Supabase ожидает подтверждение email. Для входа только по логину отключи Confirm email в Authentication → Providers → Email.');
@@ -1602,6 +1680,7 @@ async function lhSignOut() {
   sessions.clear();
   if(sb) { try { await sb.auth.signOut(); } catch(e) {} }
   st.login = ''; st.name = ''; st.role = 'student';
+  lhCurrentUserId = null; lhSyncReady = false;
   save();
   lhSetGate(true);
   lhShow('login');
@@ -1620,6 +1699,7 @@ async function lhCheckSession() {
     if(data && data.session) {
       const user = data.session.user;
       await lhLoadProfile(user);
+      await lhLoadCourses();
       lhSetGate(false); route();
     } else {
       lhSetGate(true);
