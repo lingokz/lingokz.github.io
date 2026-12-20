@@ -371,6 +371,8 @@ const pubTests = () => st.tests.filter(t => t.status === 'pub');
 const logEv = t => { st.log.unshift({t, d: Date.now()}); st.log = st.log.slice(0,20); };
 let lhSyncReady = false;
 let lhCurrentUserId = null;
+const canManageCourse = c => !!c && (isA() || (!!lhCurrentUserId && c._created_by === lhCurrentUserId));
+const canCreateCourse = () => isA() || !st.courses.some(c => c && c._created_by === lhCurrentUserId);
 const lhSyncQueues = new Map();
 const touch = (c, ev) => { if(c) c.upd = Date.now(); if(ev) logEv(ev); save(); if(c && lhSyncReady) lhQueueSync(c); };
 const fd = ms => new Date(ms).toLocaleString('ru', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
@@ -837,9 +839,15 @@ const readForm = () => ({
 });
 
 function mkCourse() {
+  if(!isT()) { toast('Нет доступа к созданию курса'); return; }
+  if(!canCreateCourse()) {
+    toast('У вас уже есть курс. Второй создать нельзя.');
+    location.hash = '#/t/courses';
+    return;
+  }
   const f = readForm();
   if(!f.title) { toast('Введите название курса'); $('#f-t').focus(); return; }
-  const c = {id: uid(), ...f, status: 'pub', mods: [], upd: Date.now()};
+  const c = {id: uid(), ...f, status: 'pub', mods: [], upd: Date.now(), _created_by: lhCurrentUserId};
   st.courses.unshift(c);
   touch(c, 'Создан курс «'+c.title+'»');
   location.hash = '#/t/edit/' + c.id;
@@ -847,7 +855,7 @@ function mkCourse() {
 
 function saveC(id) {
   const c = C(id), f = readForm();
-  if(!c) return;
+  if(!canManageCourse(c)) { toast('Можно редактировать только свой курс'); return; }
   if(!f.title) { toast('Введите название курса'); return; }
   Object.assign(c, f);
   touch(c, 'Обновлён курс «'+c.title+'»');
@@ -856,8 +864,9 @@ function saveC(id) {
 }
 
 function delC(id) {
-  if(!confirm('Удалить курс целиком вместе с модулями и уроками?')) return;
   const c = C(id);
+  if(!canManageCourse(c)) { toast('Можно удалить только свой курс'); return; }
+  if(!confirm('Удалить курс целиком вместе с модулями и уроками?')) return;
   if(!c) return;
   // Чистим прогресс и результаты по урокам курса
   const lessonIds = new Set(courseLessons(c).map(x => x.lid));
@@ -1107,12 +1116,12 @@ const T = {
       ].map(s=>`<div class="card stat"><div class="ic">${I(s[0])}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}
     </section>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
-      <a class="btn" href="#/t/new">${I('plus')}Создать курс</a>
+      ${canCreateCourse() ? `<a class="btn" href="#/t/new">${I('plus')}Создать курс</a>` : ''}
       <a class="btn s2" href="#/t/tests">${I('test')}Конструктор тестов</a>
     </div>
     <section>
       <div class="sh"><h2>Ваши курсы</h2><a href="#/t/courses">Все курсы</a></div>
-      ${A.length ? `<div class="card">${A.slice(0,5).map(crow).join('')}</div>` : empty('Курсов пока нет', 'Создайте первый курс и наполните его уроками и тестами.', `<a class="btn" href="#/t/new">Создать курс</a>`)}
+      ${A.length ? `<div class="card">${A.slice(0,5).map(crow).join('')}</div>` : empty('Курсов пока нет', 'Создайте первый курс и наполните его уроками и тестами.', canCreateCourse() ? `<a class="btn" href="#/t/new">Создать курс</a>` : '')}
     </section>`;
   },
 
@@ -1122,14 +1131,19 @@ const T = {
     const A = st.courses.filter(c => tab==='all' || c.status===tab);
     return `<div class="hello" style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
       <div><h1>Мои курсы</h1><p class="mu">Управляйте курсами, модулями и уроками.</p></div>
-      <a class="btn sm" href="#/t/new">${I('plus')}Создать курс</a>
+      ${canCreateCourse() ? `<a class="btn sm" href="#/t/new">${I('plus')}Создать курс</a>` : ''}
     </div>
     <div class="tabs">${TB.map(t=>`<a class="${t[0]==tab?'on':''}" href="#/t/courses/${t[0]}">${t[1]}</a>`).join('')}</div>
-    ${A.length ? `<div class="g2">${A.map(ccard).join('')}</div>` : empty('Здесь пока пусто', tab==='all' ? 'Создайте первый курс.' : 'Нет курсов с таким статусом.', `<a class="btn" href="#/t/new">Создать курс</a>`)}`;
+    ${A.length ? `<div class="g2">${A.map(ccard).join('')}</div>` : empty('Здесь пока пусто', tab==='all' ? 'Создайте первый курс.' : 'Нет курсов с таким статусом.', canCreateCourse() ? `<a class="btn" href="#/t/new">Создать курс</a>` : '')}`;
   },
 
   new() {
     _cv = 0;
+    if(!canCreateCourse()) {
+      return `<button class="back" onclick="location.hash='#/t/courses'">${I('back')}К курсам</button>
+      <div class="card"><h2>У вас уже есть курс</h2><p class="mu">Каждому учителю разрешён только один курс. Вы можете редактировать свой курс и добавлять в него модули, уроки и материалы.</p>
+      <a class="btn" href="#/t/courses">Открыть мой курс</a></div>`;
+    }
     return `<button class="back" onclick="location.hash='#/t/courses'">${I('back')}К курсам</button>
     <div class="hello"><h1>Новый курс</h1><p class="mu">Укажите название и описание. После создания вы сможете добавить модули и уроки.</p></div>
     <div class="card" style="max-width:640px">${form({})}<button class="btn" onclick="mkCourse()">Создать курс</button></div>`;
@@ -1137,6 +1151,7 @@ const T = {
 
   edit(id) {
     const c = C(id); if(!c) return nf();
+    if(!canManageCourse(c)) return `<div class="card"><h2>Нет доступа</h2><p class="mu">Вы можете открывать и редактировать только собственный курс.</p><a class="btn" href="#/t/courses">К моим курсам</a></div>`;
     _cv = c.cv || 0;
     const n = cnt(c);
     return `<button class="back" onclick="location.hash='#/t/courses'">${I('back')}К курсам</button>
